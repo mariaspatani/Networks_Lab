@@ -72,14 +72,14 @@ public class BankSer {
                                     out.println("Invalid Choice");
                                 }
 
-                                break;
-                            }
-                        }
+                                break;//if close cheyunnathinu munb
+                            }//ith if nte
+                        }//ith for nte
 
                         if(i == accounts.length) {
                             out.println("Invalid Account");
                         }
-                    }
+                    }//inner while nte
 
                     s.close();
 
