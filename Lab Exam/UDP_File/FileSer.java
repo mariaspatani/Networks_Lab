@@ -27,7 +27,8 @@ public class FileSer{
         fr.close();
         
         BasicFileAttributes attr= Files.readAttributes(f.toPath(),BasicFileAttributes.class);
-        result="File Found:\n"+"File Path: "+f.getAbsolutePath()+"\nCreation Time"+attr.creationTime()+"\nModified Time"+attr.lastModifiedTime();
+        long size = attr.size();
+        result="File Found:\n"+"File Path: "+f.getAbsolutePath()+"\nCreation Time"+attr.creationTime()+"\nModified Time"+attr.lastModifiedTime()+ "\nFile Size: " + size + " bytes";
         }
         else{
           result="File not Found";
