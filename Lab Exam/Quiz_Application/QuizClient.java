@@ -1,45 +1,42 @@
 import java.io.*;
-import java.util.*;
 import java.net.*;
-import java.util.concurrent.*;
+import java.util.*;
 
-public class QuizClient {
+public class Client {
+
     public static void main(String[] args) throws Exception {
+
         Socket s = new Socket("localhost", 5000);
-        System.out.println("Connected...");
 
         BufferedReader in = new BufferedReader(
             new InputStreamReader(s.getInputStream()));
 
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
         Scanner sc = new Scanner(System.in);
 
-        BlockingQueue<String> v = new LinkedBlockingQueue<>();
+        System.out.println("Client Connected...");
 
-        System.out.println("Enter the username...");
+        System.out.println("Enter the Name:");
         String name = sc.nextLine();
+
         out.println(name);
 
-        new Thread(() -> {
-            String msg;
-            try {
-                while ((msg = in.readLine()) != null) {
-                    v.put(msg);
-                }
-            } catch (Exception e) {
-            }
-        }).start();
+        System.out.println(in.readLine());
 
-        for (int i = 0; i < 3; i++) {
-            System.out.println(v.take());
+        for(int i = 0; i < 3; i++) {
 
-            System.out.print("Answer: ");
-            out.println(sc.nextLine());
+            System.out.println(in.readLine());
 
-            System.out.println(v.take());
+            System.out.println("Answer:");
+            String answer = sc.nextLine();
+
+            out.println(answer);
+
+            System.out.println(in.readLine());
         }
 
-        System.out.println(v.take());
+        System.out.println(in.readLine());
 
         s.close();
     }
