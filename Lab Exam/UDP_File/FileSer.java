@@ -27,8 +27,7 @@ public class FileSer{
         fr.close();
         
         BasicFileAttributes attr= Files.readAttributes(f.toPath(),BasicFileAttributes.class);
-        result="File Content: \n"+content+
-                "\nCreated Time: " + attr.creationTime()+"\nLast Modified Time: " +attr.lastModifiedTime();
+        result="File Found:\n"+"File Path: "+f.getAbsolutePath()+"\nCreation Time"+attr.creationTime()+"\nModified Time"+attr.lastModifiedTime();
         }
         else{
           result="File not Found";
