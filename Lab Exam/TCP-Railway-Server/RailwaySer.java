@@ -7,11 +7,11 @@ public class RailwaySer{
     System.out.println("Server Started...");
     
     String[][] trains={
-      {"101","Kochi","Trivandrum","2026-12-05","10:00 AM"},
-      {"102", "Kochi", "Calicut", "2026-12-05", "11:30 AM"},
-      {"103", "Trivandrum", "Kochi", "2026-12-05", "02:00 PM"},
-      {"104", "Kochi", "Trivandrum", "2026-12-06", "09:00 AM"},
-      {"105", "Calicut", "Kochi", "2026-12-05", "04:00 PM"}
+      {"101","Kochi","Trivandrum","2026-12-05","10:00 AM","500","120"},
+            {"102","Kochi","Calicut","2026-12-05","11:30 AM","400","80"},
+            {"103","Trivandrum","Kochi","2026-12-05","02:00 PM","500","200"},
+            {"104","Kochi","Trivandrum","2026-12-06","09:00 AM","500","150"},
+            {"105","Calicut","Kochi","2026-12-05","04:00 PM","400","90"}
     };
     
     while(true){
@@ -31,7 +31,14 @@ public class RailwaySer{
           int count =0;
           for(int i=0;i<trains.length;i++){
             if (source.trim().equalsIgnoreCase(trains[i][1]) &&dest.trim().equalsIgnoreCase(trains[i][2]) && date.trim().equals(trains[i][3])){
-              result =result + "Train Number: "+trains[i][0]+"\nSource: "+trains[i][1]+"\nDestination: "+trains[i][2]+"\nDate: "+trains[i][3]+"\nTime: "+trains[i][4]+"\n\n";
+               result += "Train Number: " + trains[i][0] +
+                                      "\nSource: " + trains[i][1] +
+                                      "\nDestination: " + trains[i][2] +
+                                      "\nDate: " + trains[i][3] +
+                                      "\nTime: " + trains[i][4] +
+                                      "\nTotal Seats: " + trains[i][5] +
+                                      "\nAvailable Seats: " + trains[i][6] +
+                                      "\n\n";
               count++;
             }
           }
