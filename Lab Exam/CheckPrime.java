@@ -37,6 +37,7 @@ public class PrimeSer {
         ss.close();
     }
 }
+
 //Client
 import java.io.*;
 import java.net.*;
